@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Package System</title>
+  <link rel="stylesheet" href="../shared/crud.css">
+</head>
+<body>
+  <main class="wrap" id="app"><noscript>This demo needs JavaScript enabled.</noscript></main>
+  <script src="../shared/crud.js"></script>
+  <script>
+  initCrud({
+    key: "travel-package",
+    title: "Travel Package System",
+    entity: "Package",
+    subtitle: "Travel packages, prices, and remaining seats.",
+    fields: [
+      {name: "package_name", label: "Package Name", max: 100},
+      {name: "category", label: "Category", max: 50},
+      {name: "price", label: "Price", type: "number", step: "0.01", check: function(v){return /^[0-9]{1,8}(\.[0-9]{1,2})?$/.test(v)?null:"Price must be a number greater than or equal to 0 with at most two decimal places."}, format: function(v){return Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}},
+      {name: "available_seats", label: "Available Seats", type: "number", check: function(v){return /^[0-9]{1,9}$/.test(v)?null:"Available Seats must be a whole number greater than or equal to 0."}}
+    ],
+    seed: [
+      {"package_name": "Weekend City Tour", "category": "Local Tour", "price": "750.50", "available_seats": "20"},
+      {"package_name": "Island Hopping Adventure", "category": "Beach", "price": "2499.00", "available_seats": "12"},
+      {"package_name": "Mountain Trek Day Hike", "category": "Adventure", "price": "1350.75", "available_seats": "0"},
+      {"package_name": "Heritage Church Tour", "category": "Cultural", "price": "600.00", "available_seats": "30"},
+      {"package_name": "Sunset Cruise", "category": "Leisure", "price": "1899.99", "available_seats": "8"},
+      {"package_name": "Family Farm Visit", "category": "Local Tour", "price": "550.25", "available_seats": "25"}
+    ]
+  });
+  </script>
+</body>
+</html>

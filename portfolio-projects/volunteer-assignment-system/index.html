@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Assignment Information System</title>
+  <link rel="stylesheet" href="../shared/crud.css">
+</head>
+<body>
+  <main class="wrap" id="app"><noscript>This demo needs JavaScript enabled.</noscript></main>
+  <script src="../shared/crud.js"></script>
+  <script>
+  initCrud({
+    key: "volunteer-assignment",
+    title: "Volunteer Assignment Information System",
+    entity: "Assignment",
+    subtitle: "Volunteer assignments for a community organization.",
+    fields: [
+      {name: "volunteer_number", label: "Volunteer Number", max: 30},
+      {name: "volunteer_name", label: "Volunteer Name", max: 100},
+      {name: "assignment_name", label: "Assignment Name", max: 100},
+      {name: "service_period", label: "Service Period", max: 50},
+      {name: "status", label: "Status", type: "select", options: ["Assigned", "Released"], max: 20, badge: function(v){return v==="Assigned"?"ok":"muted"}}
+    ],
+    seed: [
+      {"volunteer_number": "VOL-001", "volunteer_name": "Riley Mendoza", "assignment_name": "Community Cleanup", "service_period": "November 2026", "status": "Assigned"},
+      {"volunteer_number": "VOL-002", "volunteer_name": "Sam Villanueva", "assignment_name": "Feeding Program", "service_period": "November 2026", "status": "Assigned"},
+      {"volunteer_number": "VOL-003", "volunteer_name": "Alex Ramos", "assignment_name": "Tree Planting", "service_period": "October 2026", "status": "Released"},
+      {"volunteer_number": "VOL-004", "volunteer_name": "Jess Ocampo", "assignment_name": "Reading Tutor", "service_period": "November - December 2026", "status": "Assigned"},
+      {"volunteer_number": "VOL-005", "volunteer_name": "Kai Dela Pena", "assignment_name": "Disaster Relief Packing", "service_period": "September 2026", "status": "Released"},
+      {"volunteer_number": "VOL-006", "volunteer_name": "Robin Aquino", "assignment_name": "Medical Mission Support", "service_period": "December 2026", "status": "Assigned"}
+    ]
+  });
+  </script>
+</body>
+</html>

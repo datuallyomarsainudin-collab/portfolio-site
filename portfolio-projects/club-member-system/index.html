@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Member Information System</title>
+  <link rel="stylesheet" href="../shared/crud.css">
+</head>
+<body>
+  <main class="wrap" id="app"><noscript>This demo needs JavaScript enabled.</noscript></main>
+  <script src="../shared/crud.js"></script>
+  <script>
+  initCrud({
+    key: "club-member",
+    title: "Club Member Information System",
+    entity: "Member",
+    subtitle: "Members of a local recreation club.",
+    fields: [
+      {name: "member_number", label: "Member Number", max: 30},
+      {name: "full_name", label: "Full Name", max: 100},
+      {name: "email", label: "Email", type: "email", max: 100, check: function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?null:"Email must be a valid email address."}},
+      {name: "interest_group", label: "Interest Group", max: 100},
+      {name: "membership_level", label: "Membership Level", type: "select", options: ["1", "2", "3", "4"], check: function(v){return ["1","2","3","4"].indexOf(v)>-1?null:"Membership Level must be 1, 2, 3, or 4."}}
+    ],
+    seed: [
+      {"member_number": "MEM-001", "full_name": "Dakota Flores", "email": "dakota@example.com", "interest_group": "Photography", "membership_level": "1"},
+      {"member_number": "MEM-002", "full_name": "Sky Mercado", "email": "sky.mercado@example.com", "interest_group": "Hiking", "membership_level": "2"},
+      {"member_number": "MEM-003", "full_name": "Harper Gomez", "email": "harper.gomez@example.com", "interest_group": "Badminton", "membership_level": "3"},
+      {"member_number": "MEM-004", "full_name": "Rowan Castillo", "email": "rowan.castillo@example.com", "interest_group": "Chess", "membership_level": "4"},
+      {"member_number": "MEM-005", "full_name": "Ellis Navarro", "email": "ellis.navarro@example.com", "interest_group": "Cycling", "membership_level": "2"},
+      {"member_number": "MEM-006", "full_name": "Sage Lacson", "email": "sage.lacson@example.com", "interest_group": "Photography", "membership_level": "1"}
+    ]
+  });
+  </script>
+</body>
+</html>

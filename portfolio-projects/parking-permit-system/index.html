@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking Permit System</title>
+  <link rel="stylesheet" href="../shared/crud.css">
+</head>
+<body>
+  <main class="wrap" id="app"><noscript>This demo needs JavaScript enabled.</noscript></main>
+  <script src="../shared/crud.js"></script>
+  <script>
+  function isDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (!m) return false;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    return y >= 1000 && dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+  }
+  initCrud({
+    key: "parking-permit",
+    title: "Parking Permit System",
+    entity: "Permit",
+    subtitle: "Multi-day parking permits for an office compound.",
+    fields: [
+      {name: "owner_name", label: "Owner Name", max: 100},
+      {name: "vehicle_plate", label: "Vehicle Plate", max: 20},
+      {name: "valid_from", label: "Valid From", type: "date", check: function(v){return isDate(v)?null:"Validity start date must be a valid date in YYYY-MM-DD format."}},
+      {name: "valid_until", label: "Valid Until", type: "date", check: function(v){return isDate(v)?null:"Validity end date must be a valid date in YYYY-MM-DD format."}}
+    ],
+    formCheck: function(v,errors){if(isDate(v.valid_from)&&isDate(v.valid_until)&&v.valid_until<=v.valid_from)errors.push("Validity end date must be later than the validity start date.")},
+    seed: [
+      {"owner_name": "Quinn Navarro", "vehicle_plate": "GHI-2468", "valid_from": "2026-11-10", "valid_until": "2026-11-12"},
+      {"owner_name": "Blake Torres", "vehicle_plate": "ABC-1234", "valid_from": "2026-11-15", "valid_until": "2026-11-20"},
+      {"owner_name": "Reese Domingo", "vehicle_plate": "XYZ-7890", "valid_from": "2026-12-01", "valid_until": "2026-12-31"},
+      {"owner_name": "Drew Salazar", "vehicle_plate": "DEF-3691", "valid_from": "2026-12-05", "valid_until": "2026-12-06"},
+      {"owner_name": "Parker Villareal", "vehicle_plate": "MNO-1472", "valid_from": "2027-01-04", "valid_until": "2027-01-18"},
+      {"owner_name": "Jules Abad", "vehicle_plate": "PQR-5820", "valid_from": "2027-02-01", "valid_until": "2027-02-28"}
+    ]
+  });
+  </script>
+</body>
+</html>

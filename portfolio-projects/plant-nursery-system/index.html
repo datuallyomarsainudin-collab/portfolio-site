@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Nursery Information System</title>
+  <link rel="stylesheet" href="../shared/crud.css">
+</head>
+<body>
+  <main class="wrap" id="app"><noscript>This demo needs JavaScript enabled.</noscript></main>
+  <script src="../shared/crud.js"></script>
+  <script>
+  initCrud({
+    key: "plant-nursery",
+    title: "Plant Nursery Information System",
+    entity: "Plant",
+    subtitle: "Seedling inventory for a school plant nursery.",
+    fields: [
+      {name: "plant_name", label: "Plant Name", max: 150},
+      {name: "variety", label: "Variety", max: 100},
+      {name: "growing_area", label: "Growing Area", max: 50},
+      {name: "quantity", label: "Quantity", type: "number", check: function(v){return /^[0-9]{1,9}$/.test(v)?null:"Quantity must be a whole number greater than or equal to 0."}}
+    ],
+    seed: [
+      {"plant_name": "Tomato", "variety": "Cherry", "growing_area": "Seedling Bed 1", "quantity": "3"},
+      {"plant_name": "Eggplant", "variety": "Long Purple", "growing_area": "Seedling Bed 2", "quantity": "45"},
+      {"plant_name": "Pechay", "variety": "Native", "growing_area": "Seedling Bed 1", "quantity": "120"},
+      {"plant_name": "Pepper", "variety": "Siling Labuyo", "growing_area": "Shade House A", "quantity": "0"},
+      {"plant_name": "Lettuce", "variety": "Green Romaine", "growing_area": "Shade House B", "quantity": "60"},
+      {"plant_name": "Marigold", "variety": "French Dwarf", "growing_area": "Flower Bed 1", "quantity": "80"}
+    ]
+  });
+  </script>
+</body>
+</html>
